@@ -1,7 +1,7 @@
 // use prisma-8
 
 model User {
-  id            Int    @id @default(autoincrement())
+  id            String    @id
   name          String
   email         String
   emailVerified Boolean?
@@ -19,14 +19,14 @@ model User {
 }
 
 model Session {
-  id        Int   @id @default(autoincrement())
+  id        String   @id
   expiresAt TimestamptzString
   token     String
   createdAt TimestamptzString @default(now())
   updatedAt temporal.updatedAtString()
   ipAddress String?
   userAgent String?
-  userId    Int
+  userId    String
   user      User     @relation(fields: [userId], references: [id], onDelete: Cascade)
 
   @@unique([token])
@@ -34,10 +34,10 @@ model Session {
 }
 
 model Account {
-  id                    Int    @id @default(autoincrement())
+  id                    String    @id
   accountId             String
   providerId            String
-  userId                Int
+  userId                String
   user                  User      @relation(fields: [userId], references: [id], onDelete: Cascade)
   accessToken           String?
   refreshToken          String?
@@ -53,7 +53,7 @@ model Account {
 }
 
 model Verification {
-  id         Int    @id @default(autoincrement())
+  id         String    @id
   identifier String
   value      String
   expiresAt  TimestamptzString
@@ -81,7 +81,7 @@ model Order {
   statusId      Int                 @default(1)
 
   user          User                @relation(fields: [userId], references: [id])
-  userId        Int
+  userId        String
 
   @@map("order")
 }
@@ -119,14 +119,14 @@ model CadastroUser {
   phone         String?
 
   user          User                @relation(fields: [userId], references: [id])
-  userId        Int                 @unique
+  userId        String                 @unique
 
   @@map("cadastro")
 }
 
 model Favorite {
   id            Int                 @id @default(autoincrement())
-  userId        Int
+  userId        String
   productId     Int
   createdAt     DateTime            @default(now())
 

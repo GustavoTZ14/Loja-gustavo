@@ -34,7 +34,7 @@ export default function Page() {
         <div className='flex items-center gap-10 text-gray-700'>
           <div className='flex gap-2 items-center cursor-pointer' onClick={Login}>
             <User size={25} />
-            {userName ? <span className='font-bold text-sm'>Olá {userName}</span> : <span className='text-base font-bold grid'>Entrar<span className='text-xs font-medium'>minha conta</span></span>}
+            {userName ? <span className='font-bold text-sm'>Olá <br /> {userName}</span> : <span className='text-base font-bold grid'>Entrar<span className='text-xs font-medium'>minha conta</span></span>}
           </div>
           <div className='flex gap-2 items-center'>
             <Heart size={25} />

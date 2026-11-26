@@ -11,16 +11,16 @@ export default async function Page() {
     headers: await headers(),
   })
 
-  if (!session){ 
+  if (!session) {
     redirect('/sign-in');
   }
 
-  const user = await db.orm.public.User.where({email: session.user.email!}).first();
+  const user = await db.orm.public.User.where({ email: session.user.email! }).first();
 
   return (
     <section>
       <article>
-        <h1>Usuario {user!.name}</h1>
+        <h1>Usuario <br /> {user!.name}</h1>
         <Signout />
       </article>
     </section>
