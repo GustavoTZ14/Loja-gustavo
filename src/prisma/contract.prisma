@@ -1,5 +1,9 @@
 // use prisma-8
 
+types {
+  UpdateAtString = DateTime(as: string) @onCreate(now()) @onUpdate(now())
+}
+
 model User {
   id            String    @id
   name          String
@@ -7,7 +11,7 @@ model User {
   emailVerified Boolean?
   image         String?
   createdAt     TimestamptzString @default(now())
-  updatedAt     temporal.updatedAtString()
+  updatedAt     UpdateAtString
   sessions      Session[]
   accounts      Account[]
   orders        Order[]
@@ -23,7 +27,7 @@ model Session {
   expiresAt TimestamptzString
   token     String
   createdAt TimestamptzString @default(now())
-  updatedAt temporal.updatedAtString()
+  updatedAt UpdateAtString
   ipAddress String?
   userAgent String?
   userId    String
@@ -47,7 +51,7 @@ model Account {
   scope                 String?
   password              String?
   createdAt             TimestamptzString @default(now())
-  updatedAt             temporal.updatedAtString()
+  updatedAt             UpdateAtString
 
   @@map("account")
 }
@@ -74,6 +78,9 @@ model Order {
   id            Int                 @id @default(autoincrement())
   name          String
   quantity      Int                 @default(0)
+  unitPrice       Decimal(precision: 10, scale: 2)
+  totalPrice      Decimal(precision: 10, scale: 2)
+
   createdAt     TimestamptzString   @default(now())
   updatedAt     TimestamptzString
 
@@ -84,27 +91,6 @@ model Order {
   userId        String
 
   @@map("order")
-}
-
-model Product {
-  id            Int                 @id @default(autoincrement())
-  name          String
-  model         String
-  quantity      Int                 @default(0)
-  description   String
-  price         Int
-  sku           String
-  image         String?
-  size          String?
-  assorted      Boolean             @default(true)
-  brand         String?
-  isFeatured    Boolean             @default(false)
-  isBestSeller  Boolean             @default(false)
-  isOnSale      Boolean             @default(false)
-  isNewArrival  Boolean             @default(false)
-  favorites     Favorite[]
-
-  @@map("product")             
 }
 
 model CadastroUser {
@@ -122,6 +108,89 @@ model CadastroUser {
   userId        String                 @unique
 
   @@map("cadastro")
+}
+
+
+model Category {
+  id          Int       @id @default(autoincrement())
+  name        String    @unique
+  slug        String    @unique
+  description String?
+  active      Boolean   @default(true)
+
+  products    Product[]
+
+  @@map("category")
+}
+
+model Product {
+  id          Int       @id @default(autoincrement())
+  name        String
+  slug        String    @unique
+  description String?
+  brand       String?
+  model       String?
+
+  isFeatured   Boolean  @default(false)
+  isBestSeller Boolean  @default(false)
+  isNewArrival Boolean  @default(false)
+  active       Boolean  @default(true)
+
+  categoryId  Int
+  category    Category  @relation(fields: [categoryId], references: [id])
+
+  variants    ProductVariant[]
+  images      ProductImage[]
+  favorites   Favorite[]
+
+  createdAt     TimestamptzString @default(now())
+  updatedAt     UpdateAtString
+
+  @@map("product")
+}
+
+model ProductVariant {
+  id               Int      @id @default(autoincrement())
+  sku              String   @unique
+
+  size             String?
+  color            String?
+  pattern          String?
+  material         String?
+  dimensions       String?
+  pieces           Int?
+  weight           Decimal(precision: 10, scale: 2)
+
+  costPrice        Decimal(precision: 10, scale: 2)
+  salePrice        Decimal(precision: 10, scale: 2)
+  promotionalPrice Decimal(precision: 10, scale: 2)?
+
+  quantity         Int      @default(0)
+  active           Boolean  @default(true)
+
+  productId        Int
+  product          Product  @relation(fields: [productId], references: [id])
+
+  createdAt     TimestamptzString @default(now())
+  updatedAt     UpdateAtString
+
+  @@map("product_variant")
+}
+
+model ProductImage {
+  id        Int     @id @default(autoincrement())
+  url       String
+  alt       String?
+  position  Int     @default(0)
+  isMain    Boolean @default(false)
+
+  productId Int
+  product   Product @relation(fields: [productId], references: [id])
+
+  product_variantId Int?
+  product_variant ProductVariant? @relation(fields: [product_variantId], references: [id])
+
+  @@map("product_image")
 }
 
 model Favorite {

@@ -1,0 +1,26 @@
+[
+  {
+    "id": 1,
+    "nome": "categorias",
+    "filhos": [
+      {
+        "id": 1,
+        "nome": "cama", 
+        "slug": "/categoria/cama",
+        "imagem": "/categoria1.png"
+      },
+      {
+        "id": 2,
+        "nome": "mesa", 
+        "slug": "/categoria/mesa",
+        "imagem": "/categoria2.png"
+      },
+      {
+        "id": 3,
+        "nome": "banho", 
+        "slug": "/categoria/banho",
+        "imagem": "/categoria3.png"
+      }
+    ]
+  }
+]

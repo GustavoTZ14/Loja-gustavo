@@ -20,7 +20,7 @@ export const metadata: Metadata = {
 export default function LayoutAuth({ children }: { children: React.ReactNode }) {
   return (
     <div lang="pt-BR" className={`${geistSans.variable} ${geistMono.variable} h-full antialiased`}>
-      <main className="min-h-full flex flex-col bg-[#ededed]">
+      <main className="min-h-full flex flex-col">
         {children}
       </main>
     </div>

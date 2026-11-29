@@ -1,6 +1,6 @@
 "use client";
 import { authClient } from '@/app/(backend)/lib/auth-client';
-import { Heart, Search, User, ShoppingCart } from 'lucide-react';
+import { Search, ShoppingCart, Bookmark } from 'lucide-react';
 import { redirect } from 'next/navigation';
 import Image from "next/image";
 
@@ -18,12 +18,21 @@ export default function Page() {
   }
 
   return (
-    <header className='p-5'>
-      <nav className='flex justify-around items-center'>
-        <div className='w-50 h-15 relative'>
-          <Image src="/logo.png" alt='logo' fill />
+    <header className='pt-5 pr-10 pb-5 pl-10'>
+      <nav className='flex justify-between items-center'>
+        <div className='flex gap-20 items-center'>
+          <div className='w-50 h-15 relative'>
+            <Image src="/logo.png" alt='logo' fill />
+          </div>
+          <ul className='flex gap-5 font-bold uppercase text-sm text-gray-500'>
+            <li>Cama</li>
+            <li>Mesa</li>
+            <li>Banho</li>
+            <li>Kits</li>
+            <li>Jogo</li>
+          </ul>
         </div>
-        <div>
+        <div className='hidden'>
           <form className='flex w-150 outline-1 outline-gray-300 rounded-4xl h-10'>
             <input type="text" className='w-full h-full text-sm text-gray-700 pl-4 outline-hidden' placeholder='O que você está buscando?' />
             <div className='w-10 pr-2 flex justify-center items-center'>
@@ -31,21 +40,19 @@ export default function Page() {
             </div>
           </form>
         </div>
-        <div className='flex items-center gap-10 text-gray-700'>
-          <div className='flex gap-2 items-center cursor-pointer' onClick={Login}>
-            <User size={25} />
-            {userName ? <span className='font-bold text-sm'>Olá <br /> {userName}</span> : <span className='text-base font-bold grid'>Entrar<span className='text-xs font-medium'>minha conta</span></span>}
+        <div className='flex items-center gap-5 text-gray-500 text-sm'>
+          <div className='grid justify-center gap-2 items-center cursor-pointer' onClick={Login}>
+            <span className='font-bold uppercase'>{session ? `Olá, ${userName}` : "Login"}</span>
           </div>
           <div className='flex gap-2 items-center'>
-            <Heart size={25} />
-            <span className='font-bold text-sm'>Favoritos</span>
+            <Bookmark size={20} />
           </div>
-          <div className='flex gap-2 items-center'>
-            <ShoppingCart size={25} />
-            <div className='grid'>
-              <span className='font-bold text-sm'>Meu carrinho</span>
-              <span className='font-bold text-xs'>R$: 0,00</span>
-            </div>
+          <div className='flex gap-2 items-center relative'>
+            <ShoppingCart size={20}/>
+            <div className='bg-white rounded-full h-4 w-6 hidden justify-center items-center text-xs absolute -bottom-4'>10</div>
+          </div>
+          <div className='flex items-center'>
+            <Search size={20}/>
           </div>
         </div>
       </nav>
