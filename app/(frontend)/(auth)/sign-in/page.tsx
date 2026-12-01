@@ -1,7 +1,7 @@
 "use client";
 import { useState } from "react";
 import { authClient } from "@/app/(backend)/lib/auth-client";
-import { redirect } from "next/navigation";
+import { useRouter } from "next/navigation";
 import Link from "next/link";
 import Image from "next/image";
 
@@ -13,13 +13,15 @@ export default function Page() {
   async function handleSubmit(e: React.SubmitEvent<HTMLFormElement>) {
     e.preventDefault();
 
+    const router = useRouter();
+
     const { error } = await authClient.signIn.email({ email, password });
 
-    if(error){
+    if (error) {
       setErro("email e senha invalidos")
     }
 
-    redirect('/usuario')
+    router.push('/usuario')
   }
   return (
     <section className="min-h-screen flex justify-center items-center">
@@ -30,16 +32,16 @@ export default function Page() {
         <div>
           <form onSubmit={handleSubmit} className="grid gap-2 mb-10">
             <label htmlFor="email" className="font-bold text-base text-gray-500">Email</label>
-            <input type="email" id="email" value={email} placeholder="Digite seu email" onChange={(e) => setEmail(e.target.value)} className="outline-1 outline-gray-300 rounded-md h-10 p-2 text-sm text-gray-700"/>
+            <input type="email" id="email" value={email} placeholder="Digite seu email" onChange={(e) => setEmail(e.target.value)} className="outline-1 outline-gray-300 rounded-md h-10 p-2 text-sm text-gray-700" />
 
             <label htmlFor="senha" className="font-bold text-base text-gray-500">Senha</label>
-            <input type="password" id="senha" value={password} placeholder="Digite sua senha" onChange={(e) => setPassword(e.target.value)} className="outline-1 outline-gray-300 rounded-md h-10 p-2 text-sm text-gray-700"/>
+            <input type="password" id="senha" value={password} placeholder="Digite sua senha" onChange={(e) => setPassword(e.target.value)} className="outline-1 outline-gray-300 rounded-md h-10 p-2 text-sm text-gray-700" />
             <div>
               <span className="text-xs text-gray-500">Esqueceu sua senha? <Link href="/email-reset-password" className="text-blue-700 font-bold">Recriar senha</Link></span>
             </div>
             {/*menssagem de erro caso login errado */}
             <div className="text-red-700 text-xs">{erro}</div>
-            
+
             <div className="w-full flex justify-center items-center">
               <button type="submit" className="bg-gray-700 hover:bg-gray-500 w-full rounded-md h-10 text-white cursor-pointer">
                 Entrar

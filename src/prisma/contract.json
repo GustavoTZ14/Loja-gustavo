@@ -1347,6 +1347,13 @@
           },
           "User": {
             "fields": {
+              "admin": {
+                "nullable": false,
+                "type": {
+                  "codecId": "pg/bool@1",
+                  "kind": "scalar"
+                }
+              },
               "createdAt": {
                 "nullable": false,
                 "type": {
@@ -1477,6 +1484,9 @@
             },
             "storage": {
               "fields": {
+                "admin": {
+                  "column": "admin"
+                },
                 "createdAt": {
                   "column": "createdAt"
                 },
@@ -2639,6 +2649,15 @@
             },
             "user": {
               "columns": {
+                "admin": {
+                  "codecId": "pg/bool@1",
+                  "dataType": "pg/bool",
+                  "default": {
+                    "kind": "literal",
+                    "value": false
+                  },
+                  "nullable": false
+                },
                 "createdAt": {
                   "codecId": "pg/timestamptz-string@1",
                   "dataType": "pg/timestamptz",
@@ -2742,7 +2761,7 @@
         "kind": "postgres-schema"
       }
     },
-    "storageHash": "9a94aad32a67e1a6176c3bda1af1fc073195cd62237416be47618a34dad428ef"
+    "storageHash": "98b113b8358686ad9af9864a41ea9ae3d8f526a290055536c92f788c468e30d6"
   },
   "execution": {
     "executionHash": "3520c7360d39c3a6ec67a3f8bd09fdfaf038a0a48a900907410dc41ca557ff60",

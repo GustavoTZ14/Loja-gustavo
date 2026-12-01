@@ -18,7 +18,7 @@ export const variantSchema = z.object({
 });
 
 export const imageSchema = z.object({
-  url: z.string().url(),
+  url: z.url(),
   alt: z.string().optional(),
   position: z.coerce.number().int().min(0),
   isMain: z.boolean().default(false),

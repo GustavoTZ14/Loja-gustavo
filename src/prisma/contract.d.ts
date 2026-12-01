@@ -18,7 +18,7 @@ import type {
 } from '@prisma/orm-postgres/contract-types';
 
 export type StorageHash =
-  StorageHashBase<'9a94aad32a67e1a6176c3bda1af1fc073195cd62237416be47618a34dad428ef'>;
+  StorageHashBase<'98b113b8358686ad9af9864a41ea9ae3d8f526a290055536c92f788c468e30d6'>;
 export type ExecutionHash =
   ExecutionHashBase<'3520c7360d39c3a6ec67a3f8bd09fdfaf038a0a48a900907410dc41ca557ff60'>;
 export type ProfileHash =
@@ -440,6 +440,7 @@ export namespace Models {
     readonly [RelationKeys]?: 'user';
   };
   export type public_User = {
+    admin: FieldOutputTypes['public']['User']['admin'];
     createdAt: FieldOutputTypes['public']['User']['createdAt'];
     email: FieldOutputTypes['public']['User']['email'];
     emailVerified: FieldOutputTypes['public']['User']['emailVerified'];
@@ -1419,6 +1420,16 @@ type ContractBase = Omit<
             };
             readonly user: {
               columns: {
+                readonly admin: {
+                  readonly dataType: 'pg/bool';
+                  readonly codecId: 'pg/bool@1';
+                  readonly nullable: false;
+                  readonly default: {
+                    readonly kind: 'literal';
+                    readonly value: DefaultLiteralValue<'pg/bool@1', false>;
+                  };
+                  readonly many: false;
+                };
                 readonly createdAt: {
                   readonly dataType: 'pg/timestamptz';
                   readonly codecId: 'pg/timestamptz-string@1';
@@ -2361,6 +2372,10 @@ type ContractBase = Omit<
           };
           readonly User: {
             readonly fields: {
+              readonly admin: {
+                readonly nullable: false;
+                readonly type: { readonly kind: 'scalar'; readonly codecId: 'pg/bool@1' };
+              };
               readonly createdAt: {
                 readonly nullable: false;
                 readonly type: {
@@ -2458,6 +2473,7 @@ type ContractBase = Omit<
               readonly table: 'user';
               readonly namespaceId: 'public';
               readonly fields: {
+                readonly admin: { readonly column: 'admin' };
                 readonly createdAt: { readonly column: 'createdAt' };
                 readonly email: { readonly column: 'email' };
                 readonly emailVerified: { readonly column: 'emailVerified' };

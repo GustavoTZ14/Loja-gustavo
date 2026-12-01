@@ -8,9 +8,19 @@ export const auth = betterAuth({
   database: new Pool({
     connectionString: process.env.DATABASE_URL!
   }),
+  user: {
+    additionalFields: {
+      admin: {
+        type: "boolean",
+        required: false,
+        defaultValue: false,
+        input: false
+      }
+    }
+  },
   emailAndPassword: {
     enabled: true,
-    sendResetPassword: async ({user,url}) => {
+    sendResetPassword: async ({ user, url }) => {
       void resend.emails.send({
         from: 'Resend <onboarding@resend.dev>',
         to: user.email!,

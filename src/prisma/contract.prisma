@@ -9,6 +9,7 @@ model User {
   name          String
   email         String
   emailVerified Boolean?
+  admin         Boolean   @default(false)
   image         String?
   createdAt     TimestamptzString @default(now())
   updatedAt     UpdateAtString

@@ -18,7 +18,7 @@ export default async function Page() {
   const user = await db.orm.public.User.where({ email: session.user.email! }).first();
 
   return (
-    <section className="bg-white">
+    <section>
       <article>
         <h1>Usuario <br /> {user!.name}</h1>
         <Signout />
