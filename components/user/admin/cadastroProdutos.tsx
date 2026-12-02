@@ -27,7 +27,7 @@ export default function Page() {
     <section>
       <article>
         <div className="min-h-screen">
-          <form onSubmit={handleSubmit(async (data) => { await criarProduto(data) })} className="grid grid-cols-2 grid-rows-10 gap-2 max-h-screen">
+          <form onSubmit={handleSubmit(async (data) => { await criarProduto(data) })} className="grid grid-cols-2 grid-rows-10 gap-5 max-h-screen">
 
             <div className="grid gap-2 outline-1 outline-gray-300 rounded-xl p-2 row-span-9 overflow-auto">
               <input {...register("name")} placeholder="Nome" className="outline-1 outline-gray-300 rounded-xl h-10 p-2" />
@@ -71,6 +71,8 @@ export default function Page() {
               {variants.fields.map((f, i) => (
                 <div key={f.id} className="grid gap-2 outline-1 outline-gray-300 rounded-xl p-2 mb-2">
                   <input {...register(`variants.${i}.sku`)} placeholder="SKU" className="outline-1 outline-gray-300 rounded-xl h-10 p-2" />
+                  {errors.variants?.[i]?.sku && <span>{errors.variants?.[i]?.sku?.message}</span>}
+
                   <input {...register(`variants.${i}.salePrice`)} placeholder="Preço" className="outline-1 outline-gray-300 rounded-xl h-10 p-2" />
                   <button type="button" onClick={() => variants.remove(i)}>Remover</button>
                 </div>

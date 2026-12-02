@@ -2,7 +2,7 @@
 import { z } from "zod";
 
 export const variantSchema = z.object({
-  sku: z.string().min(1),
+  sku: z.string().min(1, {error: "pelo meno 1 caractere"}),
   size: z.string().optional(),
   color: z.string().optional(),
   pattern: z.string().optional(),

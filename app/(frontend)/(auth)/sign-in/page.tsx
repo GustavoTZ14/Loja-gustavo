@@ -10,10 +10,10 @@ export default function Page() {
   const [password, setPassword] = useState<string>("");
   const [erro, setErro] = useState<string>("");
 
+  const router = useRouter();
+
   async function handleSubmit(e: React.SubmitEvent<HTMLFormElement>) {
     e.preventDefault();
-
-    const router = useRouter();
 
     const { error } = await authClient.signIn.email({ email, password });
 

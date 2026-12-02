@@ -16,8 +16,8 @@ export default function Page() {
   }
 
   return (
-    <section className='grid grid-cols-5 p-4 gap-4'>
-      <aside className='p-5 outline-1 outline-gray-300 rounded-xl bg-[#f5f5f5] shadow-md col-span-1 min-h-screen'>
+    <section className='grid grid-cols-5'>
+      <aside className='p-5 border-r border-gray-300 bg-[#f5f5f5] col-span-1 min-h-screen'>
         <div className='flex gap-2 p-2 items-center border-b border-gray-300 justify-center'>
           <LayoutDashboard size={17} />
           <h1 className='font-bold text-base'>Dashboard</h1>
@@ -41,7 +41,7 @@ export default function Page() {
           </ul>
         </nav>
       </aside>
-      <article className='bg-[#f5f5f5] w-full col-span-4 outline-1 outline-gray-300 rounded-xl p-2 shadow-md'>
+      <article className='bg-[#f5f5f5] w-full col-span-4 p-5'>
         {produtos()}
       </article>
     </section>
