@@ -3,8 +3,11 @@ import { authClient } from '@/app/(backend)/lib/auth-client';
 import { Search, ShoppingCart, Bookmark } from 'lucide-react';
 import { redirect } from 'next/navigation';
 import Image from "next/image";
+import Link from 'next/link';
+import { useState } from 'react';
 
 export default function Page() {
+  const [hidden, setHidden] = useState(true);
 
   const { data: session } = authClient.useSession();
   const userName = session?.user.name;
@@ -17,6 +20,10 @@ export default function Page() {
     return redirect('/usuario')
   }
 
+  function carrinho() {
+    setHidden((previus) => !previus)
+  }
+
   return (
     <header className='pt-5 pr-10 pb-5 pl-10'>
       <nav className='flex justify-between items-center'>
@@ -25,9 +32,9 @@ export default function Page() {
             <Image src="/logo.png" alt='logo' fill />
           </div>
           <ul className='flex gap-5 font-bold uppercase text-sm text-gray-500'>
-            <li>Cama</li>
-            <li>Mesa</li>
-            <li>Banho</li>
+            <Link href="cama">Cama</Link>
+            <Link href="mesa">Mesa</Link>
+            <Link href="banho">Banho</Link>
             <li>Kits</li>
             <li>Jogo</li>
           </ul>
@@ -47,9 +54,12 @@ export default function Page() {
           <div className='flex gap-2 items-center'>
             <Bookmark size={20} />
           </div>
-          <div className='flex gap-2 items-center relative'>
+          <div className='flex gap-2 items-center relative cursor-pointer' onClick={carrinho}>
             <ShoppingCart size={20}/>
             <div className='bg-white rounded-full h-4 w-6 hidden justify-center items-center text-xs absolute -bottom-4'>10</div>
+            <div className={`${hidden ? "hidden" : "block"} absolute top-10 -right-10 w-100 outline-1 outline-gray-300 bg-[#f5f5f5] p-2 rounded-xl h-100 max-h-100 shadow-md z-10`}>
+              carrinho
+            </div>
           </div>
           <div className='flex items-center'>
             <Search size={20}/>

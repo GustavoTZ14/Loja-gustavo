@@ -19,14 +19,14 @@ export default async function Page() {
           return(
             <div key={id} className="outline-1 outline-gray-300 rounded-xl bg-[#f5f5f5] p-2 shadow-md">
               <Link href={`/${categoria}/${slug}`}>
-              <div className="relative w-full h-80 bg-black/30 rounded-xl mb-2">
-                image
-              </div>
-              <div className="grid">
-                <h1 className="font-bold text-xl">{name}</h1>
-                <span className="text-sm italic line-through text-gray-500">{costPrice}</span>
-                <span className="text-xl text-gray-700 font-bold">{salePrice}</span>
-              </div>
+                <div className="relative w-full h-80 bg-black/30 rounded-xl mb-2">
+                  image
+                </div>
+                <div className="grid">
+                  <h1 className="font-bold text-xl">{name}</h1>
+                  <span className="text-sm italic line-through text-gray-500">{costPrice}</span>
+                  <span className="text-xl text-gray-700 font-bold">{salePrice}</span>
+                </div>
               </Link>
             </div>
           )
